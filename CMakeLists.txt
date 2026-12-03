@@ -1,7 +1,7 @@
 ﻿cmake_minimum_required(VERSION 3.25)
 
 project(ew101_radar_simulation_core
-    VERSION 0.1.0
+    VERSION 0.2.0
     DESCRIPTION "EW 101 Radar and Electronic Warfare Link Budget Engine"
     LANGUAGES CXX
 )
@@ -30,17 +30,18 @@ else()
     )
 endif()
 
-add_library(ew101_core INTERFACE)
+add_library(ew101_core STATIC
+    src/ElectronicWarfare.cpp
+)
 add_library(ew101::core ALIAS ew101_core)
 
-target_include_directories(ew101_core INTERFACE
+target_include_directories(ew101_core PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
 )
-target_compile_features(ew101_core INTERFACE cxx_std_17)
-target_link_libraries(ew101_core INTERFACE ew101_warnings)
+target_compile_features(ew101_core PUBLIC cxx_std_17)
+target_link_libraries(ew101_core PRIVATE ew101_warnings)
 
-# Simulasyon uygulamasi
 add_executable(simulate_engagement
     apps/simulate_engagement.cpp
 )
