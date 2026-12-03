@@ -1,23 +1,10 @@
-# CMake & Build çıktıları
-build/
-out/
-CMakeCache.txt
-CMakeFiles/
-cmake_install.cmake
-CTestTestfile.cmake
-Testing/
-
-# Visual Studio
+﻿build/
 .vs/
-*.sln
-*.vcxproj
-*.vcxproj.filters
-*.vcxproj.user
+out/
+*.exe
+*.obj
 *.pdb
 *.ilk
-
-# Python
+*.csv
 __pycache__/
 *.pyc
-.venv/
-venv/

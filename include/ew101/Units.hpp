@@ -178,6 +178,15 @@ public:
         value_ -= delta.value_;
         return *this;
     }
+    // C++'ta -95.0_dBm ifadesi -(95.0_dBm) olarak ayrıştırılır.
+    // Negatif alıcı gücü ve gürültü tabanı sabitleri için tekli operatörler tanımlanır.
+    [[nodiscard]] constexpr AbsoluteLogQuantity operator+() const noexcept {
+        return *this;
+    }
+
+    [[nodiscard]] constexpr AbsoluteLogQuantity operator-() const noexcept {
+        return AbsoluteLogQuantity{ -value_ };
+    }
 
     [[nodiscard]] constexpr bool operator==(AbsoluteLogQuantity rhs) const noexcept { return value_ == rhs.value_; }
     [[nodiscard]] constexpr bool operator!=(AbsoluteLogQuantity rhs) const noexcept { return value_ != rhs.value_; }
